@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_prompt**](PromptsApi.md#create_prompt) | **POST** /v1/organizations/{org_id}/prompts | Create a new prompt
 [**delete_prompt**](PromptsApi.md#delete_prompt) | **DELETE** /v1/organizations/{org_id}/prompts/{prompt_id} | Delete a prompt
 [**duplicate_prompt**](PromptsApi.md#duplicate_prompt) | **POST** /v1/organizations/{org_id}/prompts/{prompt_id}/duplicate | Duplicate Prompt
+[**export_filtered_prompts**](PromptsApi.md#export_filtered_prompts) | **GET** /v1/organizations/{org_id}/prompts/export-filtered | Export the filtered prompts as CSV
 [**export_prompts**](PromptsApi.md#export_prompts) | **GET** /v1/organizations/{org_id}/prompts/export | Export prompts as CSV
 [**get_prompt**](PromptsApi.md#get_prompt) | **GET** /v1/organizations/{org_id}/prompts/{prompt_id} | Get a specific prompt
 [**list_prompts**](PromptsApi.md#list_prompts) | **GET** /v1/organizations/{org_id}/prompts | List prompts
@@ -255,6 +256,101 @@ No authorization required
 **403** | Forbidden |  -  |
 **404** | Prompt not found |  -  |
 **500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **export_filtered_prompts**
+> bytes export_filtered_prompts(org_id, owner_id=owner_id, tags=tags, system_tags=system_tags, q=q, visibility=visibility, sort_by=sort_by, sort_order=sort_order)
+
+Export the filtered prompts as CSV
+
+Download a CSV file with every prompt the list returns for the given filters, across all pages and in the list's order. Each row carries the latest version and all fields needed to recreate the prompt. Only prompts the user can read are included.
+
+### Example
+
+* Api Key Authentication (ApiKey):
+
+```python
+import aigentchat
+from aigentchat.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://aigentchat.dev.ai.vaud.one
+# See configuration.py for a list of all supported configuration parameters.
+configuration = aigentchat.Configuration(
+    host = "https://aigentchat.dev.ai.vaud.one"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKey
+configuration.api_key['ApiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with aigentchat.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = aigentchat.PromptsApi(api_client)
+    org_id = 'org_id_example' # str | Organization ID to filter by
+    owner_id = 'owner_id_example' # str | Owner ID to filter by (optional)
+    tags = ['tags_example'] # List[str] | Tags to filter by (comma separated) (optional)
+    system_tags = ['system_tags_example'] # List[str] | System tags to filter by (comma separated) (optional)
+    q = 'q_example' # str | Search term for title, description or tags (optional)
+    visibility = 'visibility_example' # str | Filter prompts by access visibility (public, private, organization) (optional)
+    sort_by = '"title"' # str | Field to sort by (title, createdat, updatedat) (optional) (default to '"title"')
+    sort_order = '"asc"' # str | Sort order (asc or desc) (optional) (default to '"asc"')
+
+    try:
+        # Export the filtered prompts as CSV
+        api_response = api_instance.export_filtered_prompts(org_id, owner_id=owner_id, tags=tags, system_tags=system_tags, q=q, visibility=visibility, sort_by=sort_by, sort_order=sort_order)
+        print("The response of PromptsApi->export_filtered_prompts:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PromptsApi->export_filtered_prompts: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**| Organization ID to filter by | 
+ **owner_id** | **str**| Owner ID to filter by | [optional] 
+ **tags** | [**List[str]**](str.md)| Tags to filter by (comma separated) | [optional] 
+ **system_tags** | [**List[str]**](str.md)| System tags to filter by (comma separated) | [optional] 
+ **q** | **str**| Search term for title, description or tags | [optional] 
+ **visibility** | **str**| Filter prompts by access visibility (public, private, organization) | [optional] 
+ **sort_by** | **str**| Field to sort by (title, createdat, updatedat) | [optional] [default to &#39;&quot;title&quot;&#39;]
+ **sort_order** | **str**| Sort order (asc or desc) | [optional] [default to &#39;&quot;asc&quot;&#39;]
+
+### Return type
+
+**bytes**
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/csv
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
