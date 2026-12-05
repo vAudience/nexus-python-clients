@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**create_agent**](AgentsApi.md#create_agent) | **POST** /v1/organizations/{org_id}/agents | Create a new agent
 [**delete_agent**](AgentsApi.md#delete_agent) | **DELETE** /v1/organizations/{org_id}/agents/{id} | Delete an agent
 [**export_agents**](AgentsApi.md#export_agents) | **GET** /v1/organizations/{org_id}/agents/export | Export agents as CSV
+[**export_filtered_agents**](AgentsApi.md#export_filtered_agents) | **GET** /v1/organizations/{org_id}/agents/export-filtered | Export the filtered agents as CSV
 [**get_agent**](AgentsApi.md#get_agent) | **GET** /v1/organizations/{org_id}/agents/{id} | Get an agent
 [**list_agents**](AgentsApi.md#list_agents) | **GET** /v1/organizations/{org_id}/agents | List agents
 [**remove_assigned_tool**](AgentsApi.md#remove_assigned_tool) | **PATCH** /v1/organizations/{org_id}/agents/{id}/remove-tool/{tool_id} | Remove an assigned tool from an agent
@@ -416,6 +417,111 @@ void (empty response body)
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/csv
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **export_filtered_agents**
+> bytes export_filtered_agents(org_id, model_ids=model_ids, tags=tags, system_tags=system_tags, q=q, action=action, location=location, types=types, add_predefined_agents=add_predefined_agents, admin_mode=admin_mode, visibility=visibility, sort_by=sort_by, sort_order=sort_order)
+
+Export the filtered agents as CSV
+
+Download a CSV file with every agent the list returns for the given filters, across all pages and in the list's order. Each row carries the agent's configuration and references (model, tools, files, collections) needed to recreate it. Only agents the user can read are included, and fields the user can't read are empty.
+
+### Example
+
+* Api Key Authentication (ApiKey):
+
+```python
+import aigentchat
+from aigentchat.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://aigentchat.dev.ai.vaud.one
+# See configuration.py for a list of all supported configuration parameters.
+configuration = aigentchat.Configuration(
+    host = "https://aigentchat.dev.ai.vaud.one"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKey
+configuration.api_key['ApiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with aigentchat.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = aigentchat.AgentsApi(api_client)
+    org_id = 'org_id_example' # str | organization ID
+    model_ids = ['model_ids_example'] # List[str] | Model ID to filter by (comma separated) (optional)
+    tags = ['tags_example'] # List[str] | Tags to filter by (comma separated) (optional)
+    system_tags = ['system_tags_example'] # List[str] | System tags to filter by (comma separated) (optional)
+    q = 'q_example' # str | Search term for name, description or tags (optional)
+    action = 'action_example' # str | Filter agents by model action (chat, image, etc.) (optional)
+    location = 'location_example' # str | Filter agents by the model hosting location (europe, usa, etc.). If this violates the organization's allowed hosting locations, the parameter will be ignored. (optional)
+    types = ['types_example'] # List[str] | Filter agents by types (basic, background, service - comma separated) (optional)
+    add_predefined_agents = True # bool | Include default agents to the list of org owned agents (optional)
+    admin_mode = True # bool | Admin mode to bypass certain permission checks (optional)
+    visibility = 'visibility_example' # str | Filter agents by access visibility (public, private, organization) (optional)
+    sort_by = '"name"' # str | Field to sort by (name, createdat, updatedat) (optional) (default to '"name"')
+    sort_order = '"asc"' # str | Sort order (asc or desc) (optional) (default to '"asc"')
+
+    try:
+        # Export the filtered agents as CSV
+        api_response = api_instance.export_filtered_agents(org_id, model_ids=model_ids, tags=tags, system_tags=system_tags, q=q, action=action, location=location, types=types, add_predefined_agents=add_predefined_agents, admin_mode=admin_mode, visibility=visibility, sort_by=sort_by, sort_order=sort_order)
+        print("The response of AgentsApi->export_filtered_agents:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentsApi->export_filtered_agents: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**| organization ID | 
+ **model_ids** | [**List[str]**](str.md)| Model ID to filter by (comma separated) | [optional] 
+ **tags** | [**List[str]**](str.md)| Tags to filter by (comma separated) | [optional] 
+ **system_tags** | [**List[str]**](str.md)| System tags to filter by (comma separated) | [optional] 
+ **q** | **str**| Search term for name, description or tags | [optional] 
+ **action** | **str**| Filter agents by model action (chat, image, etc.) | [optional] 
+ **location** | **str**| Filter agents by the model hosting location (europe, usa, etc.). If this violates the organization&#39;s allowed hosting locations, the parameter will be ignored. | [optional] 
+ **types** | [**List[str]**](str.md)| Filter agents by types (basic, background, service - comma separated) | [optional] 
+ **add_predefined_agents** | **bool**| Include default agents to the list of org owned agents | [optional] 
+ **admin_mode** | **bool**| Admin mode to bypass certain permission checks | [optional] 
+ **visibility** | **str**| Filter agents by access visibility (public, private, organization) | [optional] 
+ **sort_by** | **str**| Field to sort by (name, createdat, updatedat) | [optional] [default to &#39;&quot;name&quot;&#39;]
+ **sort_order** | **str**| Sort order (asc or desc) | [optional] [default to &#39;&quot;asc&quot;&#39;]
+
+### Return type
+
+**bytes**
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
 
 ### HTTP request headers
 
