@@ -264,7 +264,7 @@ No authorization required
 
 Export the filtered prompts as CSV
 
-Download a CSV file with every prompt the list returns for the given filters, across all pages and in the list's order. Each row carries the latest version and all fields needed to recreate the prompt. Only prompts the user can read are included.
+Download a CSV file with every prompt the list returns for the given filters, across all pages and in the list's order. Each row carries the columns the nexus2 import reads, including the latest version's content. Only prompts the user can read are included.
 
 ### Example
 
@@ -363,6 +363,7 @@ Download a CSV file containing all prompt templates in the organization for audi
 
 ### Example
 
+* Api Key Authentication (ApiKey):
 
 ```python
 import aigentchat
@@ -375,6 +376,16 @@ configuration = aigentchat.Configuration(
     host = "https://aigentchat.dev.ai.vaud.one"
 )
 
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKey
+configuration.api_key['ApiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKey'] = 'Bearer'
 
 # Enter a context with an instance of the API client
 with aigentchat.ApiClient(configuration) as api_client:
@@ -404,7 +415,7 @@ void (empty response body)
 
 ### Authorization
 
-No authorization required
+[ApiKey](../README.md#ApiKey)
 
 ### HTTP request headers
 
