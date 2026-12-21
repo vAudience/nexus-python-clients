@@ -35,7 +35,7 @@ Name | Type | Description | Notes
 **token_direction** | [**TokenDirection**](TokenDirection.md) |  | 
 **type** | [**AIgencyMessageType**](AIgencyMessageType.md) |  | 
 **updated_at** | **int** |  | 
-**used_credits** | **float** | UsedCredits is the execution log&#39;s recorded billing amount for this turn (1 credit &#x3D;&#x3D; 1 EUR): its FinalCostInEuro, including multipliers and the minimal-cost floor. The log is recorded even when the budget debit itself fails, so this is what the turn was billed, not proof that the debit succeeded. Set only on the assistant message once tracked (success and cancel); 0 on the user message and on error paths. | [optional] 
+**used_credits** | **float** | UsedCredits is the execution log&#39;s recorded billing amount for this turn (1 credit &#x3D;&#x3D; 1 EUR): its FinalCostInEuro, including multipliers and the minimal-cost floor. The log is recorded even when the budget debit itself fails, so this is what the turn was billed, not proof that the debit succeeded. Set only on the assistant message once tracked (success, cancel, and a filtered turn whose provider reported usage); 0 on the user message and on other error paths. | [optional] 
 
 ## Example
 

@@ -5,6 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**cache_write_cost_per_unit_in_euro** | **float** |  | [optional] 
+**cached_input_cost_per_unit_in_euro** | **float** | CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on every ExecutionUsageCost, so messages and execution logs never carry them. | [optional] 
 **cost_per_unit_in_euro** | **float** |  | [optional] 
 **cost_unit** | [**AIModelCostUnit**](AIModelCostUnit.md) |  | [optional] 
 **description** | **str** |  | [optional] 
